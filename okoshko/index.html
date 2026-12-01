@@ -63,6 +63,15 @@ const SITE = {
 
   reviews: { title: "", items: [] },
 
+  booking: {
+    on: true,
+    test: false,
+    title: "Оставьте заявку без звонка",
+    need: "Что хотите заказать?",
+    options: ["Окна / двери ПВХ", "Жалюзи", "Шторы", "Сетка плиссе", "Ворота / роллеты", "Перила", "Замер", "Другое"],
+    example: "Например: жалюзи на 2 окна"
+  },
+
   faq: {
     title: "Частые вопросы",
     items: [
@@ -136,6 +145,7 @@ section{padding:72px 0}
 .head{text-align:center;max-width:620px;margin:0 auto 40px}
 .head h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2}
 .head p{color:var(--soft);margin-top:10px}
+.bt{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2;margin:14px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;transition:.25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 24px 44px -28px rgba(20,33,61,.35)}
@@ -187,13 +197,27 @@ footer{padding:28px 0 110px;color:var(--soft);font-size:.85rem;text-align:center
 .demo button{position:absolute;top:8px;right:10px;background:none;border:0;color:#b9c6dd;font-size:1.3rem;cursor:pointer;padding:4px 8px}
 body.has-demo .fab{bottom:96px}
 
+.book{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+.book .why{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.book .why span{background:#fff;border:1px solid var(--line);border-radius:30px;padding:7px 14px;font-weight:600;font-size:.88rem}
+.book .sends{display:grid;gap:10px}
+.book .done{background:var(--sky);border-radius:12px;padding:10px 12px;font-size:.88rem}
+.book form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:14px;box-shadow:0 24px 44px -32px rgba(20,33,61,.35)}
+.book label{font-weight:600;font-size:.92rem;display:grid;gap:6px}
+.book input,.book select,.book textarea{font:inherit;font-weight:400;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.book input:focus,.book select:focus,.book textarea:focus{outline:none;border-color:var(--c)}
+.book textarea{min-height:80px;resize:vertical}
+.book .btn{width:100%}
+.book .small{color:var(--soft);font-size:.82rem;text-align:center}
+.book .test{background:#fff7d6;border:1px solid #f0dc8a;border-radius:12px;padding:10px 12px;font-size:.85rem}
+
 @media(max-width:900px){
   .gal,.steps .grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:760px){
   .menu{display:none}
   .hero{padding:36px 0 44px}
-  .hero .wrap,.grid,.contact{grid-template-columns:1fr}
+  .hero .wrap,.grid,.contact,.book{grid-template-columns:1fr}
   .hero .ph{aspect-ratio:4/3;order:-1}
   .cta .btn{flex:1}
   section{padding:56px 0}
@@ -244,6 +268,25 @@ body.has-demo .fab{bottom:96px}
 <section id="faq" style="padding-top:0"><div class="wrap">
   <div class="head"><h2 data-t="faq"></h2></div>
   <div class="faq" id="faqList"></div>
+</div></section>
+
+<section id="booking" style="padding-top:0" hidden><div class="wrap book">
+  <div>
+    <span class="tag">Онлайн-запись</span>
+    <h2 class="bt" id="bookTitle"></h2>
+    <p class="lead" id="bookText"></p>
+    <div class="why"><span>Меньше минуты</span><span>Без звонка</span><span>В любое время</span></div>
+  </div>
+  <form id="bookForm" novalidate>
+    <div class="test" id="bookTest" hidden>Тестовый режим: заявка не уходит бизнесу. WhatsApp предложит выбрать чат - отправьте, например, себе.</div>
+    <label>Ваше имя<input name="name" required autocomplete="name" placeholder="Например, Анна"></label>
+    <label id="bookNeedLabel"><span id="bookNeed"></span><select name="need" id="bookOptions"></select></label>
+    <label>Коротко опишите (по желанию)<textarea name="note" id="bookNote" placeholder=""></textarea></label>
+    <label>Когда удобно<select name="when"><option>В любое время</option><option>Утром</option><option>Днём</option><option>Вечером</option><option>В субботу</option></select></label>
+    <div class="sends" id="bookSends"></div>
+    <p class="done" id="bookDone" hidden>Текст заявки скопирован - вставьте его в чат и отправьте.</p>
+    <p class="small" id="bookSmall"></p>
+  </form>
 </div></section>
 
 <section id="contacts" style="padding-top:0"><div class="wrap">
@@ -304,7 +347,41 @@ body.has-demo .fab{bottom:96px}
   $("heroTag").textContent = [S.kind, S.city].filter(Boolean).join(" · ");
   $("heroTitle").innerHTML = S.hero.title;   // можно <span> для цвета
   $("heroText").textContent = S.hero.text;
-  $("heroCta").innerHTML = btns([links[0] || ["Связаться", "#contacts", ""], has(S.services) ? ["Услуги и цены", "#services", "ghost"] : links[1]].filter(Boolean));
+  const B = S.booking || {};
+  const igU = ((C.instagram || "").match(/instagram\.com\/([^\/?#]+)/) || [])[1];
+  const fbU = ((C.facebook || "").match(/[?&]id=(\d+)/) || (C.facebook || "").match(/facebook\.com\/([^\/?#]+)/) || [])[1];
+  const chans = C.whatsapp ? [["WhatsApp", "wa"]] : [igU && ["Instagram", "https://ig.me/m/" + igU], fbU && ["Facebook", "https://m.me/" + fbU]].filter(Boolean);
+  const booking = !!(B.on && chans.length);
+  $("heroCta").innerHTML = booking
+    ? btns([["Записаться онлайн", "#booking", ""], links[0] ? ["📞 Позвонить", tel, "ghost"] : null].filter(Boolean))
+    : btns([links[0] || ["Связаться", "#contacts", ""], has(S.services) ? ["Услуги и цены", "#services", "ghost"] : links[1]].filter(Boolean));
+  if (booking) {
+    $("navCall").textContent = $("fab").textContent = "Записаться";
+    $("navCall").href = $("fab").href = "#booking";
+    $("booking").hidden = false;
+    $("bookTitle").textContent = B.title || "Запишитесь без звонка";
+    $("bookText").textContent = B.text || `Оставьте заявку в любое время - она придёт нам в ${chans.map(c => c[0]).join(" или ")}. Мы ответим и подберём удобное время.`;
+    $("bookNeed").textContent = B.need || "Что вас интересует?";
+    $("bookOptions").innerHTML = (B.options || []).map(o => `<option>${esc(o)}</option>`).join("");
+    if (!(B.options || []).length) $("bookNeedLabel").hidden = true;
+    $("bookNote").placeholder = B.example || "";
+    $("bookTest").hidden = !(B.test && C.whatsapp);
+    $("bookSmall").textContent = C.phone ? `Удобнее позвонить? ${C.phone}` : "";
+    $("bookSends").innerHTML = chans.map(([n], k) => `<button class="btn${k ? " ghost" : ""}" type="button" data-k="${k}">Отправить заявку в ${n}</button>`).join("");
+    $("bookForm").onsubmit = e => e.preventDefault();
+    const copy = t => { try { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); } catch (e) {} try { navigator.clipboard && navigator.clipboard.writeText(t); } catch (e) {} };
+    $("bookSends").querySelectorAll("button").forEach(b => b.onclick = () => {
+      const f = $("bookForm"), name = f.name.value.trim();
+      if (!name) { f.name.focus(); f.name.style.borderColor = "#e5484d"; return; }
+      const lines = ["Здравствуйте! Хочу записаться.", `Имя: ${name}`];
+      if (!$("bookNeedLabel").hidden) lines.push(`${(B.need || "Нужно").replace("?", "")}: ${f.need.value}`);
+      if (f.note.value.trim()) lines.push(`Подробнее: ${f.note.value.trim()}`);
+      lines.push(`Когда удобно: ${f.when.value}`);
+      const text = lines.join("\n"), url = chans[b.dataset.k][1];
+      if (url === "wa") { window.open(B.test ? `https://wa.me/?text=${encodeURIComponent(text)}` : `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`, "_blank"); return; }
+      copy(text); $("bookDone").hidden = false; window.open(url, "_blank");
+    });
+  }
   $("heroStats").innerHTML = (S.hero.stats || []).map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
   photo($("heroPhoto"), S.hero.photo, "Фото " + S.name);
 
@@ -355,7 +432,7 @@ body.has-demo .fab{bottom:96px}
   else $("map").hidden = true;
 
   // Меню
-  const menu = [["services", "Услуги"], ["gallery", "Работы"], ["reviews", "Отзывы"], ["contacts", "Контакты"]];
+  const menu = [["services", "Услуги"], ["gallery", "Работы"], ["reviews", "Отзывы"], ["booking", "Запись"], ["contacts", "Контакты"]];
   $("menu").innerHTML = menu.filter(([id]) => !$(id).hidden).map(([id, t]) => `<a href="#${id}">${t}</a>`).join("");
 
   // Подвал
