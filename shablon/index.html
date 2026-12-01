@@ -16,7 +16,7 @@
 const SITE = {
   name: "Ясень",
   kind: "Кухни и шкафы на заказ",
-  icon: "🪵",                       // эмодзи-логотип или ссылка на картинку
+  icon: "🪵",                       // эмодзи-логотип или ссылка на картинку; "" - без логотипа
   color: "#1f6fd1",                 // главный цвет сайта
   city: "Комрат",
 
@@ -302,7 +302,8 @@ body.has-demo .fab{bottom:96px}
   const btns = list => list.map(([t, h, c]) => `<a class="btn ${c}" href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join("");
 
   // Шапка
-  $("logo").innerHTML = isUrl(S.icon) ? `<img src="${esc(S.icon)}" alt="">` : esc(S.icon || S.name[0]);
+  if (S.icon) $("logo").innerHTML = isUrl(S.icon) ? `<img src="${esc(S.icon)}" alt="">` : esc(S.icon);
+  else $("logo").hidden = true;             // icon: "" - логотипа нет, только название
   $("logoName").textContent = S.name;
   $("navCall").href = $("fab").href = tel;
 
@@ -321,7 +322,7 @@ body.has-demo .fab{bottom:96px}
   if (has(S.services)) {
     $("servicesNote").textContent = S.services.note || "";
     $("servicesList").innerHTML = S.services.items.map(([i, t, d, p]) =>
-      `<div class="card"><div class="ico">${esc(i)}</div><h3>${esc(t)}</h3><p>${esc(d)}</p>${p ? `<span class="price">${esc(p)}</span>` : ""}</div>`).join("");
+      `<div class="card">${i ? `<div class="ico">${esc(i)}</div>` : ""}<h3>${esc(t)}</h3><p>${esc(d)}</p>${p ? `<span class="price">${esc(p)}</span>` : ""}</div>`).join("");
   } else $("services").hidden = true;
 
   // Галерея

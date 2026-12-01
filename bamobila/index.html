@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Сайт</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   ШАБЛОН ОДНОСТРАНИЧНИКА. Чтобы сделать сайт под бизнес:
+   скопировать папку и поменять только этот блок SITE. Код ниже не трогать.
+   Пустой список ([]) или пустая строка ("") - блок на сайте скрывается.
+   ===================================================================== */
+const SITE = {
+  name: "Bamobila",
+  kind: "Корпусная мебель на заказ",
+  icon: "",
+  color: "#6b4f3a",
+  city: "Чадыр-Лунга",
+
+  hero: {
+    title: "Корпусная мебель <span>на заказ</span> - 20 лет в Молдове",
+    text: "3D-модель, замер, установка и расчёт заказа - бесплатно. Принимаем заказы со всей Молдовы.",
+    photo: "img/1.jpg",
+    stats: [["20 лет", "на рынке Молдовы"], ["0 лей", "3D-модель и замер"]]
+  },
+
+  services: {
+    title: "Что делаем",
+    note: "Цену считаем бесплатно - после замера.",
+    items: [
+      ["", "Гардеробные и шкафы", "Полки, штанги, ящики - под ваши вещи.", ""],
+      ["", "Мебель для гостиной", "Тумбы под ТВ, стенки, стеллажи.", ""],
+      ["", "3D-модель", "Покажем мебель до изготовления.", "бесплатно"],
+      ["", "Замер и расчёт", "Приедем, замерим, посчитаем.", "бесплатно"],
+      ["", "Установка", "Привезём и установим.", "бесплатно"]
+    ]
+  },
+
+  gallery: {
+    title: "Наши работы",
+    items: [
+      ["img/1.jpg", "Гардеробная"],
+      ["img/4.jpg", "Тумба под ТВ"],
+      ["img/3.jpg", "Шкаф с полкой и штангой"],
+      ["img/2.jpg", "Подбор материалов и цвета"]
+    ]
+  },
+
+  steps: {
+    title: "Как мы работаем",
+    items: [
+      ["Заявка", "Пишите в Instagram или звоните."],
+      ["Замер и 3D-модель", "Бесплатно замеряем и показываем мебель в 3D."],
+      ["Изготовление", "Делаем мебель по проекту."],
+      ["Установка", "Привозим и ставим - бесплатно."]
+    ]
+  },
+
+  reviews: { title: "", items: [] },
+
+  faq: {
+    title: "Частые вопросы",
+    items: [
+      ["Сколько стоит замер и проект?", "3D-модель, замер, установка и подсчёт заказа - бесплатно."],
+      ["Работаете не только в Чадыр-Лунге?", "Да, принимаем заказы со всей Молдовы."],
+      ["Где вы находитесь?", "Чадыр-Лунга, ул. Дзержинского, 3."]
+    ]
+  },
+
+  contacts: {
+    title: "Как нас найти",
+    address: "Чадыр-Лунга, ул. Дзержинского, 3",
+    hours: "",
+    phone: "+373 691 56 413",
+    viber: "",
+    whatsapp: "",
+    instagram: "https://www.instagram.com/bamobila/",
+    facebook: "",
+    map: "SRL Bamobila, Держинского 3, Ceadîr-Lunga"
+  },
+
+  demo: {
+    show: true,
+    text: "Это пример сайта для вашего бизнеса.",
+    contact: "https://www.instagram.com/webka.md/"
+  }
+};
+</script>
+<style>
+:root{--c:#1f6fd1;--c-d:#154f98;--sky:#eaf3ff;--ink:#14213d;--soft:#5b6b86;--line:#dbe5f2;--bg:#f7faff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;min-width:0}
+.logo i{flex:none;width:38px;height:38px;border-radius:12px;background:var(--c);display:grid;place-items:center;color:#fff;font-style:normal;overflow:hidden}
+.logo i img{width:100%;height:100%;object-fit:cover}
+.logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu{display:flex;gap:24px;font-weight:500;color:var(--soft)}
+.menu a:hover{color:var(--c)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--c);color:#fff;font-weight:700;padding:13px 22px;border-radius:40px;border:1.5px solid var(--c);cursor:pointer;transition:.2s;white-space:nowrap}
+.btn:hover{background:var(--c-d);border-color:var(--c-d);transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--c)}
+.btn.ghost:hover{background:var(--sky)}
+.btn.sm{padding:9px 16px;font-size:.9rem}
+
+.tag{display:inline-block;background:var(--sky);color:var(--c);font-weight:700;font-size:.8rem;padding:6px 14px;border-radius:20px}
+.hero{padding:64px 0 60px;background:radial-gradient(800px 400px at 85% 10%,var(--sky),transparent),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+h1{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.12;margin:16px 0}
+h1 span{color:var(--c)}
+.lead{color:var(--soft);font-size:1.08rem;max-width:500px}
+.cta{display:flex;gap:12px;margin:28px 0;flex-wrap:wrap}
+.stats{display:flex;gap:32px;flex-wrap:wrap}
+.stats b{display:block;font-size:1.5rem;line-height:1.2}
+.stats span{color:var(--soft);font-size:.85rem}
+
+.ph{background:linear-gradient(160deg,var(--sky),color-mix(in srgb,var(--c) 45%,#fff));display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;padding:16px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.has-img{padding:0}
+.hero .ph{aspect-ratio:4/5;border-radius:28px;box-shadow:0 30px 60px -30px color-mix(in srgb,var(--c) 60%,transparent)}
+
+section{padding:72px 0}
+.head{text-align:center;max-width:620px;margin:0 auto 40px}
+.head h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2}
+.head p{color:var(--soft);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 44px -28px rgba(20,33,61,.35)}
+.ico{width:50px;height:50px;border-radius:16px;background:var(--sky);display:grid;place-items:center;font-size:1.45rem;margin-bottom:14px}
+.card h3{font-size:1.1rem;line-height:1.3}
+.card p{color:var(--soft);font-size:.93rem;margin:8px 0 12px}
+.price{font-weight:800;color:var(--c)}
+
+.gal{grid-template-columns:repeat(4,1fr)}
+.gal figure{border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.gal .ph{aspect-ratio:1}
+.gal figcaption{padding:12px 14px;font-size:.88rem;color:var(--soft)}
+
+.steps{background:var(--ink);color:#fff}
+.steps .head p{color:#b9c6dd}
+.steps .grid{grid-template-columns:repeat(4,1fr)}
+.steps .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.steps .card:hover{box-shadow:none}
+.steps .card p{color:#b9c6dd;margin-bottom:0}
+.n{font-size:2rem;font-weight:800;color:color-mix(in srgb,var(--c) 60%,#fff)}
+
+.quote .stars{color:#f5a623;letter-spacing:2px}
+.quote p{color:var(--ink);font-size:1rem}
+.quote small{color:var(--soft)}
+
+.faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--c);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--soft);margin-top:10px}
+
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+.contact .card:hover{transform:none;box-shadow:none}
+.row{display:flex;gap:12px;margin-bottom:12px;color:var(--soft)}
+.row b{color:var(--ink);font-weight:600}
+.acts{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.map{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:320px;background:var(--sky)}
+.map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+
+footer{padding:28px 0 110px;color:var(--soft);font-size:.85rem;text-align:center}
+
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 14px 30px -10px color-mix(in srgb,var(--c) 70%,transparent);display:none}
+
+.demo{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:620px;margin:0 auto;background:#14213d;color:#fff;border-radius:18px;padding:14px 46px 14px 18px;font-size:.9rem;box-shadow:0 20px 40px -12px rgba(0,0,0,.45)}
+.demo b{color:#ffd166}
+.demo a{text-decoration:underline;font-weight:700}
+.demo button{position:absolute;top:8px;right:10px;background:none;border:0;color:#b9c6dd;font-size:1.3rem;cursor:pointer;padding:4px 8px}
+body.has-demo .fab{bottom:96px}
+
+@media(max-width:900px){
+  .gal,.steps .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .menu{display:none}
+  .hero{padding:36px 0 44px}
+  .hero .wrap,.grid,.contact{grid-template-columns:1fr}
+  .hero .ph{aspect-ratio:4/3;order:-1}
+  .cta .btn{flex:1}
+  section{padding:56px 0}
+  .fab{display:inline-flex}
+  .nav .btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a href="#" class="logo"><i id="logo"></i><span id="logoName"></span></a>
+  <nav class="menu" id="menu"></nav>
+  <a class="btn sm" id="navCall">📞 Позвонить</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="tag" id="heroTag"></span>
+    <h1 id="heroTitle"></h1>
+    <p class="lead" id="heroText"></p>
+    <div class="cta" id="heroCta"></div>
+    <div class="stats" id="heroStats"></div>
+  </div>
+  <div class="ph" id="heroPhoto"></div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="head"><span class="tag">Услуги</span><h2 data-t="services"></h2><p id="servicesNote"></p></div>
+  <div class="grid" id="servicesList"></div>
+</div></section>
+
+<section id="gallery" style="padding-top:0"><div class="wrap">
+  <div class="head"><span class="tag">Фото</span><h2 data-t="gallery"></h2></div>
+  <div class="grid gal" id="galleryList"></div>
+</div></section>
+
+<section class="steps" id="steps"><div class="wrap">
+  <div class="head"><h2 data-t="steps"></h2></div>
+  <div class="grid" id="stepsList"></div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <div class="head"><span class="tag">Отзывы</span><h2 data-t="reviews"></h2></div>
+  <div class="grid" id="reviewsList"></div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2 data-t="faq"></h2></div>
+  <div class="faq" id="faqList"></div>
+</div></section>
+
+<section id="contacts" style="padding-top:0"><div class="wrap">
+  <div class="head"><span class="tag">Контакты</span><h2 data-t="contacts"></h2></div>
+  <div class="contact">
+    <div class="card" id="contactCard"></div>
+    <div class="map" id="map"></div>
+  </div>
+</div></section>
+
+<footer id="footer"></footer>
+<a class="btn fab" id="fab">📞 Позвонить</a>
+<div class="demo" id="demo" hidden></div>
+
+<script>
+(function(){
+  const S = SITE, $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const isUrl = s => /^(https?:)?\/\/|^[\w\-./]+\.(jpe?g|png|webp|gif|svg)$/i.test(s || "");
+  const has = b => b && b.items && b.items.length;
+
+  // Цвет
+  const r = document.documentElement.style;
+  r.setProperty("--c", S.color);
+  r.setProperty("--c-d", `color-mix(in srgb, ${S.color} 78%, #000)`);
+  r.setProperty("--sky", `color-mix(in srgb, ${S.color} 10%, #fff)`);
+  r.setProperty("--line", `color-mix(in srgb, ${S.color} 14%, #e6ebf2)`);
+  r.setProperty("--bg", `color-mix(in srgb, ${S.color} 3%, #fff)`);
+
+  // Заголовок страницы и описание
+  document.title = `${S.name} - ${S.kind}, ${S.city}`;
+  document.querySelector('meta[name="description"]').content = `${S.kind} в ${S.city}. ${S.hero.text}`;
+
+  // Фото или заглушка
+  const photo = (el, src, label) => {
+    if (isUrl(src)) { el.classList.add("has-img"); el.innerHTML = `<img src="${esc(src)}" alt="${esc(label)}" loading="lazy">`; }
+    else el.textContent = label;
+  };
+
+  // Контакты
+  const C = S.contacts || {};
+  const tel = C.phone ? "tel:" + C.phone.replace(/[^\d+]/g, "") : "#contacts";
+  const links = [];
+  if (C.phone) links.push(["📞 Позвонить", tel, ""]);
+  if (C.viber) links.push(["Viber", "viber://chat?number=" + encodeURIComponent(C.viber), "ghost"]);
+  if (C.whatsapp) links.push(["WhatsApp", "https://wa.me/" + C.whatsapp, "ghost"]);
+  if (C.instagram) links.push(["Instagram", C.instagram, "ghost"]);
+  if (C.facebook) links.push(["Facebook", C.facebook, "ghost"]);
+  const btns = list => list.map(([t, h, c]) => `<a class="btn ${c}" href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join("");
+
+  // Шапка
+  if (S.icon) $("logo").innerHTML = isUrl(S.icon) ? `<img src="${esc(S.icon)}" alt="">` : esc(S.icon);
+  else $("logo").hidden = true;             // icon: "" - логотипа нет, только название
+  $("logoName").textContent = S.name;
+  $("navCall").href = $("fab").href = tel;
+
+  // Первый экран
+  $("heroTag").textContent = [S.kind, S.city].filter(Boolean).join(" · ");
+  $("heroTitle").innerHTML = S.hero.title;   // можно <span> для цвета
+  $("heroText").textContent = S.hero.text;
+  $("heroCta").innerHTML = btns([links[0] || ["Связаться", "#contacts", ""], has(S.services) ? ["Услуги и цены", "#services", "ghost"] : links[1]].filter(Boolean));
+  $("heroStats").innerHTML = (S.hero.stats || []).map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  photo($("heroPhoto"), S.hero.photo, "Фото " + S.name);
+
+  // Заголовки блоков
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = (S[el.dataset.t] || {}).title || "");
+
+  // Услуги
+  if (has(S.services)) {
+    $("servicesNote").textContent = S.services.note || "";
+    $("servicesList").innerHTML = S.services.items.map(([i, t, d, p]) =>
+      `<div class="card">${i ? `<div class="ico">${esc(i)}</div>` : ""}<h3>${esc(t)}</h3><p>${esc(d)}</p>${p ? `<span class="price">${esc(p)}</span>` : ""}</div>`).join("");
+  } else $("services").hidden = true;
+
+  // Галерея
+  if (has(S.gallery)) {
+    $("galleryList").innerHTML = S.gallery.items.map(() => `<figure><div class="ph"></div><figcaption></figcaption></figure>`).join("");
+    $("galleryList").querySelectorAll("figure").forEach((f, k) => {
+      const [src, cap] = S.gallery.items[k];
+      photo(f.querySelector(".ph"), src, "Фото работы");
+      f.querySelector("figcaption").textContent = cap || "";
+    });
+  } else $("gallery").hidden = true;
+
+  // Шаги
+  if (has(S.steps)) {
+    $("stepsList").innerHTML = S.steps.items.map(([t, d], k) =>
+      `<div class="card"><div class="n">0${k + 1}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+  } else $("steps").hidden = true;
+
+  // Отзывы
+  if (has(S.reviews)) {
+    $("reviewsList").innerHTML = S.reviews.items.map(([t, n, w]) =>
+      `<div class="card quote"><div class="stars">★★★★★</div><p>«${esc(t)}»</p><small>${esc(n)}${w ? " · отзыв в " + esc(w) : ""}</small></div>`).join("");
+  } else $("reviews").hidden = true;
+
+  // Вопросы
+  if (has(S.faq)) {
+    $("faqList").innerHTML = S.faq.items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  } else $("faq").hidden = true;
+
+  // Контакты и карта
+  $("contactCard").innerHTML =
+    (C.address ? `<div class="row">📍 <b>${esc(C.address)}</b></div>` : "") +
+    (C.hours ? `<div class="row">🕘 ${esc(C.hours)}</div>` : "") +
+    (C.phone ? `<div class="row">📞 <a href="${tel}"><b>${esc(C.phone)}</b></a></div>` : "") +
+    `<div class="acts">${btns(links)}${C.map ? btns([["Маршрут", "https://www.google.com/maps/search/" + encodeURIComponent(C.map), "ghost"]]) : ""}</div>`;
+  if (C.map) $("map").innerHTML = `<iframe loading="lazy" title="Карта" src="https://maps.google.com/maps?q=${encodeURIComponent(C.map)}&z=16&output=embed"></iframe>`;
+  else $("map").hidden = true;
+
+  // Меню
+  const menu = [["services", "Услуги"], ["gallery", "Работы"], ["reviews", "Отзывы"], ["contacts", "Контакты"]];
+  $("menu").innerHTML = menu.filter(([id]) => !$(id).hidden).map(([id, t]) => `<a href="#${id}">${t}</a>`).join("");
+
+  // Подвал
+  $("footer").textContent = `© ${new Date().getFullYear()} ${S.name} · ${S.kind} · ${S.city}`;
+
+  // Плашка демо
+  if (S.demo && S.demo.show) {
+    $("demo").hidden = false;
+    document.body.classList.add("has-demo");
+    $("demo").innerHTML = `<b>Пример сайта.</b> ${esc(S.demo.text)}${S.demo.contact ? ` <a href="${esc(S.demo.contact)}" target="_blank" rel="noopener">Написать</a>` : ""}<button aria-label="Закрыть">×</button>`;
+    $("demo").querySelector("button").onclick = () => { $("demo").hidden = true; document.body.classList.remove("has-demo"); };
+  }
+})();
+</script>
+</body>
+</html>
