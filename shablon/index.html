@@ -78,7 +78,9 @@ const SITE = {
     title: "Запишитесь без звонка",
     need: "Что вас интересует?",
     options: ["Замер", "Консультация", "Другое"]
+    // button: "Забронировать" - своя надпись на кнопке вместо «Записаться» (необязательно)
   },
+  // menu: { services: "Отель", gallery: "Фото", booking: "Бронь" } - свои пункты меню (необязательно)
 
   faq: {
     title: "Частые вопросы",
@@ -362,10 +364,10 @@ body.has-demo .fab{bottom:96px}
   const chans = C.whatsapp ? [["WhatsApp", "wa"]] : [igU && ["Instagram", "https://ig.me/m/" + igU], fbU && ["Facebook", "https://m.me/" + fbU]].filter(Boolean);
   const booking = !!(B.on && chans.length);
   $("heroCta").innerHTML = booking
-    ? btns([["Записаться онлайн", "#booking", ""], links[0] ? ["📞 Позвонить", tel, "ghost"] : null].filter(Boolean))
+    ? btns([[(B.button || "Записаться") + " онлайн", "#booking", ""], links[0] ? ["📞 Позвонить", tel, "ghost"] : null].filter(Boolean))
     : btns([links[0] || ["Связаться", "#contacts", ""], has(S.services) ? ["Услуги и цены", "#services", "ghost"] : links[1]].filter(Boolean));
   if (booking) {
-    $("navCall").textContent = $("fab").textContent = "Записаться";
+    $("navCall").textContent = $("fab").textContent = B.button || "Записаться";
     $("navCall").href = $("fab").href = "#booking";
     $("booking").hidden = false;
     $("bookTitle").textContent = B.title || "Запишитесь без звонка";
@@ -441,7 +443,8 @@ body.has-demo .fab{bottom:96px}
   else $("map").hidden = true;
 
   // Меню
-  const menu = [["services", "Услуги"], ["gallery", "Работы"], ["reviews", "Отзывы"], ["booking", "Запись"], ["contacts", "Контакты"]];
+  const M = S.menu || {};
+  const menu = [["services", M.services || "Услуги"], ["gallery", M.gallery || "Работы"], ["reviews", M.reviews || "Отзывы"], ["booking", M.booking || "Запись"], ["contacts", M.contacts || "Контакты"]];
   $("menu").innerHTML = menu.filter(([id]) => !$(id).hidden).map(([id, t]) => `<a href="#${id}">${t}</a>`).join("");
 
   // Подвал
