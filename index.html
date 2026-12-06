@@ -1,212 +1,225 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Webka - сайты для бизнеса в Молдове</title>
-<meta name="description" content="Сайт для вашего бизнеса за 1.000 лей. Сначала пример вашего сайта, потом оплата.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff7a3d'/%3E%3Cpath d='M24 36 L36 70 L50 46 L64 70 L76 36' fill='none' stroke='white' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webka - сайты для бизнеса с онлайн-записью</title>
+<meta name="description" content="Сайт для вашего бизнеса с онлайн-записью: вас находят в Google, клиенты записываются сами в любое время. Готово за 3 дня.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0a0a'/%3E%3Cpath d='M24 36 L36 70 L50 46 L64 70 L76 36' fill='none' stroke='white' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--c:#ff7a3d;--c-d:#e0601f;--ink:#3a2418;--soft:#7d6152;--sand:#fff4ec;--line:#f1dfd2;--bg:#fffaf6}
+:root{--ink:#0a0a0a;--grey:#737373;--line:#e5e5e5;--soft:#f2f2f2;--bg:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Manrope,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-[hidden]{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+@media (max-width:700px){.wrap{padding:0 20px}}
 
-header{position:sticky;top:0;z-index:20;background:rgba(255,250,246,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem}
-.logo svg{width:36px;height:36px;border-radius:11px;display:block}
-.menu{display:flex;gap:24px;font-weight:600;color:var(--soft)}
-.menu a:hover{color:var(--c)}
+/* шапка */
+header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;letter-spacing:.08em;font-size:15px}
+nav{display:flex;gap:28px;font-size:14px}
+nav a:hover{color:var(--grey)}
+@media (max-width:820px){nav{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;padding:11px 18px;border-radius:999px;transition:opacity .2s}
+.btn:hover{opacity:.8}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--c);color:#fff;font-weight:700;padding:13px 24px;border-radius:40px;border:1.5px solid var(--c);transition:.2s;white-space:nowrap}
-.btn:hover{background:var(--c-d);border-color:var(--c-d);transform:translateY(-2px)}
-.btn.ghost{background:#fff;color:var(--c-d)}
-.btn.ghost:hover{background:var(--sand)}
+/* общие */
+section{padding:112px 0;border-bottom:1px solid var(--line)}
+@media (max-width:700px){section{padding:72px 0}}
+.label{font-size:13px;color:var(--grey);margin-bottom:20px}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:600;max-width:15ch}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:600;max-width:18ch}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--grey);max-width:58ch}
 
-.hero{padding:70px 0 64px;background:radial-gradient(700px 380px at 90% 0%,#ffe1cf,transparent),var(--bg)}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
-.tag{display:inline-block;background:var(--sand);color:var(--c-d);font-weight:700;font-size:.82rem;padding:6px 14px;border-radius:20px}
-h1{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.1;margin:16px 0}
-h1 span{color:var(--c)}
-.lead{color:var(--soft);font-size:1.1rem;max-width:480px}
-.sum{color:var(--c-d);font-weight:800;white-space:nowrap}
-.price{display:inline-flex;align-items:baseline;gap:10px;margin:22px 0 4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px}
-.price b{font-size:1.9rem;color:var(--c-d);line-height:1}
-.price span{color:var(--soft);font-weight:600}
-.cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+/* главный экран */
+.hero{padding-top:96px}
+.hero-top{display:flex;justify-content:space-between;font-size:13px;color:var(--grey);margin-bottom:40px}
+.hero-grid{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-top:56px}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr;gap:12px}}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:40px;font-size:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ink)}
 
-/* макет телефона */
-.phone{justify-self:center;width:260px;aspect-ratio:9/18;border-radius:38px;background:#2a1b13;padding:12px;box-shadow:0 40px 70px -30px rgba(120,50,10,.55)}
-.screen{width:100%;height:100%;border-radius:28px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
-.s-top{height:36px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid #f0e6de}
-.s-top i{width:16px;height:16px;border-radius:5px;background:var(--c)}
-.s-top b{width:70px;height:7px;border-radius:4px;background:#e8dbd1}
-.s-hero{margin:12px;border-radius:16px;height:120px;background:linear-gradient(150deg,#ffd9c2,var(--c))}
-.s-line{height:8px;border-radius:4px;background:#efe3da;margin:6px 12px}
-.s-line.w{width:60%}
-.s-btn{margin:12px;height:30px;border-radius:20px;background:var(--c)}
-.s-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 12px}
-.s-cards i{height:54px;border-radius:12px;background:var(--sand);border:1px solid #f5e3d6}
+/* цифры */
+.facts{padding:0;border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:40px 24px 40px 0;border-right:1px solid var(--line)}
+.fact+.fact{padding-left:24px}
+.fact:last-child{border-right:0}
+.fact b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.fact span{font-size:14px;color:var(--grey)}
+@media (max-width:820px){.facts .wrap{grid-template-columns:1fr 1fr}.fact{border-right:0;border-bottom:1px solid var(--line);padding:28px 12px 28px 0!important}.fact:nth-child(odd){border-right:1px solid var(--line)}.fact:nth-child(even){padding-left:16px!important}}
 
-section{padding:72px 0}
-.head{text-align:center;max-width:620px;margin:0 auto 40px}
-.head h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2;margin-top:10px}
-.head p{color:var(--soft);margin-top:10px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
-.ico{width:50px;height:50px;border-radius:16px;background:var(--sand);display:grid;place-items:center;font-size:1.45rem;margin-bottom:14px}
-.card h3{font-size:1.1rem;line-height:1.3}
-.card p{color:var(--soft);font-size:.94rem;margin-top:8px}
+/* проблемы */
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:64px}
+@media (max-width:820px){.head{grid-template-columns:1fr;gap:20px}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+@media (max-width:820px){.cards{grid-template-columns:1fr}}
+.card{padding:36px 28px 36px 0;border-right:1px solid var(--line)}
+.card+.card{padding-left:28px}
+.card:last-child{border-right:0}
+@media (max-width:820px){.card{border-right:0;border-bottom:1px solid var(--line);padding:32px 0!important}}
+.num{display:flex;justify-content:space-between;font-size:13px;color:var(--grey);margin-bottom:48px}
+.card h3{font-size:24px;letter-spacing:-.02em;font-weight:600;margin-bottom:12px}
+.card p{color:var(--grey)}
+.fix{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.fix small{display:block;font-size:12px;color:var(--grey);margin-bottom:6px}
+.fix p{color:var(--ink);font-weight:500}
 
-.steps{background:var(--ink);color:#fff}
-.steps .tag{background:rgba(255,255,255,.1);color:#ffb48f}
-.steps .head p{color:#d9c3b5}
-.steps .grid{grid-template-columns:repeat(4,1fr)}
-.steps .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
-.steps .card p{color:#d9c3b5}
-.n{font-size:2rem;font-weight:800;color:#ffb48f;line-height:1}
-.total{text-align:center;margin-top:34px;font-size:1.15rem}
-.total b{color:#ffb48f;font-size:1.5rem}
+/* что входит */
+.list{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+@media (max-width:820px){.list{grid-template-columns:1fr}}
+.row{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--line);font-size:18px}
+.list .row:nth-child(odd){padding-right:28px}
+.row i{font-style:normal;color:var(--grey);font-size:13px;min-width:28px;padding-top:4px}
+.more{margin-top:40px}
 
-.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.ex a{display:block;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.25s}
-.ex a:hover{transform:translateY(-4px);box-shadow:0 24px 44px -28px rgba(120,50,10,.4)}
-.ex .pic{height:170px;background:linear-gradient(150deg,#dfeaff,#1f6fd1);display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.3rem}
-.ex .pic.o{background:linear-gradient(150deg,#ffe1cf,var(--c))}
-.ex .cap{padding:16px 20px}
-.ex .cap span{color:var(--soft);font-size:.9rem}
+/* как работаем */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+.step{border-top:1px solid var(--ink);padding-top:20px}
+.step h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.step p{color:var(--grey)}
+.note{margin-top:40px;font-size:14px;color:var(--grey)}
 
-.faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px}
-.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--c);font-size:1.3rem;line-height:1}
-.faq details[open] summary::after{content:"–"}
-.faq details p{color:var(--soft);margin-top:10px}
+/* контакт */
+.contact{background:var(--soft)}
+.contact h1{max-width:14ch}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+@media (max-width:820px){.cgrid{grid-template-columns:1fr}}
+.cgrid small{display:block;font-size:13px;color:var(--grey);margin-bottom:6px}
+.cgrid h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.cgrid h3 a:hover{color:var(--grey)}
 
-.final{background:var(--c);color:#fff;border-radius:30px;padding:48px 28px;text-align:center}
-.final p{opacity:.92;margin:10px auto 24px;max-width:520px}
-.final .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.final .btn{background:#fff;color:var(--c-d);border-color:#fff}
-.final .btn:hover{background:var(--sand)}
-.final .soon{opacity:.85;font-size:.92rem}
-
-footer{padding:28px 0 40px;color:var(--soft);font-size:.85rem;text-align:center}
-
-@media(max-width:860px){
-  .menu{display:none}
-  .hero{padding:40px 0 48px}
-  .hero .wrap,.grid,.ex{grid-template-columns:1fr}
-  .steps .grid{grid-template-columns:1fr 1fr}
-  .phone{width:220px}
-  section{padding:56px 0}
-}
-@media(max-width:520px){.steps .grid{grid-template-columns:1fr}.cta .btn{flex:1}}
+/* подвал */
+footer{padding:56px 0 32px}
+.word{font-size:clamp(64px,17vw,220px);font-weight:700;letter-spacing:-.05em;line-height:.9}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:32px;font-size:13px;color:var(--grey)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
 
-<header><div class="wrap nav">
-  <a href="#" class="logo"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#ff7a3d"/><path d="M24 36 L36 70 L50 46 L64 70 L76 36" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>webka</a>
-  <nav class="menu"><a href="#what">Что в сайте</a><a href="#how">Как работаем</a><a href="#examples">Примеры</a><a href="#contacts">Контакты</a></nav>
-</div></header>
-
-<section class="hero"><div class="wrap">
-  <div>
-    <span class="tag">Сайты для бизнеса в Молдове</span>
-    <h1>Сначала <span>пример вашего сайта</span>, потом оплата</h1>
-    <p class="lead">Webka делает сайты для местного бизнеса. Сначала мы делаем пример сайта для вашего бизнеса, и только если он вам нравится - договариваемся за <b class="sum">1.000 лей</b>.</p>
-    <div class="cta"><a class="btn" href="#contacts">Написать нам</a><a class="btn ghost" href="#examples">Смотреть пример</a></div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">WEBKA</a>
+    <nav>
+      <a href="#problems">Что решаем</a>
+      <a href="#included">Что входит</a>
+      <a href="#how">Как работаем</a>
+    </nav>
+    <a class="btn" href="#contact">Написать нам</a>
   </div>
-  <div class="phone" aria-hidden="true"><div class="screen">
-    <div class="s-top"><i></i><b></b></div>
-    <div class="s-hero"></div>
-    <div class="s-line"></div><div class="s-line w"></div>
-    <div class="s-btn"></div>
-    <div class="s-cards"><i></i><i></i><i></i><i></i></div>
-  </div></div>
-</div></section>
+</header>
 
-<section id="what"><div class="wrap">
-  <div class="head"><span class="tag">Что в сайте</span><h2>Всё, что нужно клиенту, на одной странице</h2></div>
-  <div class="grid">
-    <div class="card"><div class="ico">💰</div><h3>Услуги и цены</h3><p>Клиент видит, что вы делаете и сколько это стоит, ещё до звонка.</p></div>
-    <div class="card"><div class="ico">📸</div><h3>Фото работ</h3><p>Ваши лучшие работы - то, что продаёт лучше любых слов.</p></div>
-    <div class="card"><div class="ico">⭐</div><h3>Отзывы</h3><p>Отзывы ваших клиентов из Google и Instagram.</p></div>
-    <div class="card"><div class="ico">📍</div><h3>Адрес и карта</h3><p>Карта Google и кнопка «Маршрут» - легко вас найти.</p></div>
-    <div class="card"><div class="ico">📞</div><h3>Кнопки связи</h3><p>«Позвонить», WhatsApp, Viber, Instagram - в одно касание.</p></div>
-    <div class="card"><div class="ico">📱</div><h3>Удобно с телефона</h3><p>Сайт отлично открывается на телефоне - там, где вас ищут.</p></div>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top"><span>Сайты для малого бизнеса</span><span>Webka</span></div>
+    <h1>Сайт, через который клиенты находят вас и записываются сами.</h1>
+    <div class="hero-grid">
+      <div class="label">Коротко</div>
+      <div>
+        <p class="lead">Делаем сайт для вашего бизнеса с онлайн-записью. Вас находят в Google, клиенты записываются в любое время суток, а бизнес больше не держится на одном Instagram.</p>
+        <div class="status"><span class="dot"></span>Принимаем заказы - готово за 3 дня</div>
+      </div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section class="steps" id="how"><div class="wrap">
-  <div class="head"><span class="tag">Как работаем</span><h2>4 шага до готового сайта</h2><p>Всё обсуждаем в переписке, без звонков.</p></div>
-  <div class="grid">
-    <div class="card"><div class="n">01</div><h3>Пример сайта</h3><p>Делаем пример сайта для вашего бизнеса и присылаем ссылку. Вы смотрите его до оплаты.</p></div>
-    <div class="card"><div class="n">02</div><h3>Нравится?</h3><p>Вносите предоплату 500 лей.</p></div>
-    <div class="card"><div class="n">03</div><h3>Подстраиваем под вас</h3><p>Ставим ваши фото, тексты и контакты.</p></div>
-    <div class="card"><div class="n">04</div><h3>Готовый сайт</h3><p>Сдаём сайт - вы оплачиваете остаток 500 лей.</p></div>
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><b>3 дня</b><span>от фото до готового сайта</span></div>
+    <div class="fact"><b>1.000 лей</b><span>один раз, без подписки</span></div>
+    <div class="fact"><b>0 лей</b><span>за хостинг каждый месяц</span></div>
+    <div class="fact"><b>24/7</b><span>онлайн-запись клиентов</span></div>
   </div>
-  <p class="total">Итого: <b>1.000 лей</b>. Хостинг бесплатный.</p>
-</div></section>
+</div>
 
-<section id="examples"><div class="wrap">
-  <div class="head"><span class="tag">Примеры</span><h2>Так выглядит ваш будущий сайт</h2><p>Откройте пример - лучше всего с телефона.</p></div>
-  <div class="ex">
-    <a href="shablon/" target="_blank" rel="noopener">
-      <div class="pic">Мебель на заказ</div>
-      <div class="cap"><b>Пример: кухни и шкафы на заказ</b><br><span>Демо-сайт, данные вымышлены</span></div>
-    </a>
-    <a href="#contacts">
-      <div class="pic o">Ваш бизнес</div>
-      <div class="cap"><b>Здесь может быть ваш сайт</b><br><span>Напишите нам - сделаем пример бесплатно</span></div>
-    </a>
+<section id="problems">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">Что решаем</div><h2>Три проблемы. Один сайт.</h2></div>
+      <p class="lead">Если бизнес живёт только в Instagram, он теряет клиентов там, где этого не видно.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="num"><span>01</span><span>↗</span></div>
+        <h3>Вас не находят в Google</h3>
+        <p>Человек ищет услугу в Google и выбирает из тех, кого нашёл.</p>
+        <div class="fix"><small>Решение</small><p>С сайтом вас смогут найти в Google.</p></div>
+      </div>
+      <div class="card">
+        <div class="num"><span>02</span><span>↗</span></div>
+        <h3>Ночью клиенту некому ответить</h3>
+        <p>Клиент пишет вечером, ответа нет - утром он уже у других.</p>
+        <div class="fix"><small>Решение</small><p>Онлайн-запись: клиент записывается сам, заявка сразу приходит вам.</p></div>
+      </div>
+      <div class="card">
+        <div class="num"><span>03</span><span>↗</span></div>
+        <h3>Всё держится на одном Instagram</h3>
+        <p>Заблокируют или взломают аккаунт - клиенты уйдут неизвестно куда.</p>
+        <div class="fix"><small>Решение</small><p>Свой сайт, который не зависит от соцсетей. Его не отнимут.</p></div>
+      </div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="faq" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>Частые вопросы</h2></div>
-  <div class="faq">
-    <details><summary>Что значит «хостинг бесплатный»?</summary><p>Сайт размещается в интернете бесплатно - за то, чтобы он работал, платить каждый месяц не нужно.</p></details>
-    <details><summary>Можно свой адрес сайта, например vashbiznes.md?</summary><p>Да, по желанию. Свой адрес оплачивается отдельно - подскажем, как его оформить.</p></details>
-    <details><summary>Почему без звонков?</summary><p>Всё обсуждаем в переписке: так ничего не теряется, и вы отвечаете, когда удобно.</p></details>
-    <details><summary>Что если пример не понравится?</summary><p>Ничего не платите. Пример ни к чему не обязывает.</p></details>
+<section id="included">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">Что входит</div><h2>Всё, чтобы клиент записался.</h2></div>
+      <p class="lead">Один сайт на одну страницу - без лишнего, на телефоне и компьютере.</p>
+    </div>
+    <div class="list">
+      <div class="row"><i>01</i>Услуги и фото ваших работ</div>
+      <div class="row"><i>02</i>Кнопка онлайн-записи</div>
+      <div class="row"><i>03</i>Отзывы, карта и контакты</div>
+      <div class="row"><i>04</i>Удобно на телефоне и компьютере</div>
+      <div class="row"><i>05</i>Хостинг бесплатный - платить каждый месяц не нужно</div>
+      <div class="row"><i>06</i>Мелкие правки первый месяц - бесплатно</div>
+    </div>
+    <div class="more"><a class="btn ghost" href="https://webkamd.github.io/shablon/">Посмотреть пример →</a></div>
   </div>
-</div></section>
+</section>
 
-<section id="contacts" style="padding-top:0"><div class="wrap">
-  <div class="final">
-    <h2>Хотите сайт для своего бизнеса?</h2>
-    <p>Напишите нам - сделаем пример сайта для вашего бизнеса.</p>
-    <div class="acts" id="acts"></div>
-    <p class="soon" id="soon">Контакты скоро появятся здесь.</p>
+<section id="how">
+  <div class="wrap">
+    <div class="label">Как работаем</div>
+    <h2>Три шага. Без звонков и долгих встреч.</h2>
+    <div class="steps">
+      <div class="step"><h3>01 - Пример</h3><p>Показываем, как будет выглядеть ваш сайт.</p></div>
+      <div class="step"><h3>02 - Фото и правки</h3><p>Присылаете фото и что поменять - прямо в переписке. Фото можем взять из вашего Instagram.</p></div>
+      <div class="step"><h3>03 - Готово за 3 дня</h3><p>Проверяете сайт, правим всё, что скажете.</p></div>
+    </div>
+    <p class="note">Оплата: половина до начала, половина - когда сайт готов.</p>
   </div>
-</div></section>
+</section>
 
-<footer>© <span id="y"></span> Webka · сайты для бизнеса в Молдове</footer>
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="label">Написать нам</div>
+    <h1>Хотите такой сайт для своего бизнеса?</h1>
+    <p class="lead" style="margin-top:24px">Отвечаем в течение дня.</p>
+    <div class="cgrid">
+      <div><small>Instagram</small><h3><a href="https://www.instagram.com/webka.md/">@webka.md ↗</a></h3></div>
+      <div><small>Facebook</small><h3><a href="https://www.facebook.com/profile.php?id=61597002724428">Webka ↗</a></h3></div>
+    </div>
+    <div class="more"><a class="btn" href="https://www.instagram.com/webka.md/">Написать в Instagram →</a></div>
+  </div>
+</section>
 
-<script>
-// Контакты Webka. Пустая строка - кнопки нет. Заполнить, когда появятся страницы.
-const CONTACTS = {
-  instagram: "https://www.instagram.com/webka.md/",   // например https://www.instagram.com/webkamd/
-  facebook: "https://www.facebook.com/profile.php?id=61597002724428",
-  telegram: "",
-  whatsapp: ""     // только цифры, например 37360000000
-};
-const L = [];
-if (CONTACTS.instagram) L.push(["Instagram", CONTACTS.instagram]);
-if (CONTACTS.facebook) L.push(["Facebook", CONTACTS.facebook]);
-if (CONTACTS.telegram) L.push(["Telegram", CONTACTS.telegram]);
-if (CONTACTS.whatsapp) L.push(["WhatsApp", "https://wa.me/" + CONTACTS.whatsapp]);
-document.getElementById("acts").innerHTML = L.map(([t, h]) => `<a class="btn" href="${h}" target="_blank" rel="noopener">${t}</a>`).join("");
-if (L.length) document.getElementById("soon").hidden = true;
-document.getElementById("y").textContent = new Date().getFullYear();
-</script>
+<footer>
+  <div class="wrap">
+    <div class="word">WEBKA</div>
+    <div class="foot"><span>© Webka, 2026</span><span>Сайты для бизнеса</span></div>
+  </div>
+</footer>
+
 </body>
 </html>
